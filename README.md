@@ -29,5 +29,5 @@ Application web moderne de gestion de cafétéria développée avec Django.
 Cloner le projet :
 
 ```bash
-git clone URL_DU_REPOSITORY
-cd NOM_DU_PROJET
+git clone https://github.com/amuuuun/gestion-cafeteria-django.git
+cd gestion-cafeteria-django
