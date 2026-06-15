@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }} - Gestion Cafétéria{% endblock %}
+{% block content %}
+<section class="dashboard-layout">
+    {% include 'partials/sidebar.html' with active_page='categories' %}
+    <div class="dashboard-content">
+        <div class="dashboard-header"><div><h1>{{ title }}</h1><p>Exemple : Boissons, Snacks, Plats, Desserts.</p></div><a href="{% url 'category_list' %}" class="btn btn-outline-dark fw-semibold"><i class="bi bi-arrow-left me-2"></i>Retour</a></div>
+        <div class="dashboard-panel form-panel">
+            <form method="POST">{% csrf_token %}<div class="mb-3"><label class="form-label fw-semibold">Nom</label>{{ form.name }}{% for error in form.name.errors %}<small class="text-danger d-block">{{ error }}</small>{% endfor %}</div><div class="mb-4"><label class="form-label fw-semibold">Description</label>{{ form.description }}{% for error in form.description.errors %}<small class="text-danger d-block">{{ error }}</small>{% endfor %}</div><button class="btn btn-warning fw-semibold"><i class="bi bi-check-circle me-2"></i>{{ button_text }}</button> <a href="{% url 'category_list' %}" class="btn btn-light">Annuler</a></form>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Catégories - Gestion Cafétéria{% endblock %}
+{% block content %}
+<section class="dashboard-layout">
+    {% include 'partials/sidebar.html' with active_page='categories' %}
+    <div class="dashboard-content">
+        <div class="dashboard-header"><div><h1>Catégories</h1><p>Gère les familles de produits de la cafétéria.</p></div><a href="{% url 'category_create' %}" class="btn btn-warning fw-semibold"><i class="bi bi-plus-circle me-2"></i>Ajouter une catégorie</a></div>
+        <div class="row g-4">
+            {% for category in categories %}
+                <div class="col-md-6 col-xl-3"><div class="category-card"><div class="category-icon"><i class="bi bi-grid-3x3-gap-fill"></i></div><h4>{{ category.name }}</h4><p>{{ category.description|default:'Aucune description' }}</p><span>{{ category.products.count }} produit(s)</span><div class="mt-3"><a href="{% url 'category_update' category.id %}" class="btn btn-sm btn-outline-primary">Modifier</a> <a href="{% url 'category_delete' category.id %}" class="btn btn-sm btn-outline-danger">Supprimer</a></div></div></div>
+            {% empty %}
+                <div class="col-12"><div class="dashboard-panel text-center py-5"><p class="text-muted mb-0">Aucune catégorie.</p></div></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

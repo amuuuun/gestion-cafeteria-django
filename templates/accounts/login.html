@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Connexion - Gestion Cafétéria{% endblock %}
+{% block content %}
+<section class="auth-section">
+    <div class="auth-card">
+        <div class="auth-icon"><i class="bi bi-person-circle"></i></div>
+        <h2>Connexion</h2>
+        <p class="auth-subtitle">Connecte-toi pour gérer les produits, le stock et les commandes.</p>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="mb-3"><label class="form-label">Nom d'utilisateur</label>{{ form.username }}{% for error in form.username.errors %}<small class="text-danger d-block">{{ error }}</small>{% endfor %}</div>
+            <div class="mb-4"><label class="form-label">Mot de passe</label>{{ form.password }}{% for error in form.password.errors %}<small class="text-danger d-block">{{ error }}</small>{% endfor %}</div>
+            <button type="submit" class="btn btn-warning w-100 fw-semibold"><i class="bi bi-box-arrow-in-right me-2"></i>Se connecter</button>
+        </form>
+        <p class="auth-link">Pas encore de compte ? <a href="{% url 'register' %}">Créer un compte</a></p>
+    </div>
+</section>
+{% endblock %}

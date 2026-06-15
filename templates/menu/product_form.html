@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }} - Gestion Cafétéria{% endblock %}
+{% block content %}
+<section class="dashboard-layout">
+    {% include 'partials/sidebar.html' with active_page='products' %}
+    <div class="dashboard-content">
+        <div class="dashboard-header"><div><h1>{{ title }}</h1><p>Remplis les informations du produit.</p></div><a href="{% url 'product_list' %}" class="btn btn-outline-dark fw-semibold"><i class="bi bi-arrow-left me-2"></i>Retour</a></div>
+        <div class="dashboard-panel form-panel">
+            <form method="POST">
+                {% csrf_token %}
+                <div class="row g-4">
+                    <div class="col-md-6"><label class="form-label fw-semibold">Nom du produit</label>{{ form.name }}{% for error in form.name.errors %}<small class="text-danger d-block">{{ error }}</small>{% endfor %}</div>
+                    <div class="col-md-6"><label class="form-label fw-semibold">Catégorie</label>{{ form.category }}{% for error in form.category.errors %}<small class="text-danger d-block">{{ error }}</small>{% endfor %}</div>
+                    <div class="col-md-4"><label class="form-label fw-semibold">Prix</label>{{ form.price }}{% for error in form.price.errors %}<small class="text-danger d-block">{{ error }}</small>{% endfor %}</div>
+                    <div class="col-md-4"><label class="form-label fw-semibold">Stock</label>{{ form.stock }}{% for error in form.stock.errors %}<small class="text-danger d-block">{{ error }}</small>{% endfor %}</div>
+                    <div class="col-md-4"><label class="form-label fw-semibold">Limite stock faible</label>{{ form.low_stock_limit }}{% for error in form.low_stock_limit.errors %}<small class="text-danger d-block">{{ error }}</small>{% endfor %}</div>
+                    <div class="col-12"><div class="form-check form-switch">{{ form.is_available }} <label class="form-check-label fw-semibold">Produit disponible</label></div></div>
+                    <div class="col-12 d-flex gap-2"><button type="submit" class="btn btn-warning fw-semibold"><i class="bi bi-check-circle me-2"></i>{{ button_text }}</button><a href="{% url 'product_list' %}" class="btn btn-light">Annuler</a></div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

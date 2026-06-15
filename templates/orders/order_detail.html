@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Commande #{{ order.id }} - Gestion Cafétéria{% endblock %}
+{% block content %}
+<section class="dashboard-layout">
+    {% include 'partials/sidebar.html' with active_page='orders' %}
+    <div class="dashboard-content">
+        <div class="dashboard-header"><div><h1>Commande #{{ order.id }}</h1><p>Créée le {{ order.created_at|date:'d/m/Y à H:i' }}</p></div><a href="{% url 'order_list' %}" class="btn btn-outline-dark fw-semibold"><i class="bi bi-arrow-left me-2"></i>Retour</a></div>
+        <div class="row g-4">
+            <div class="col-lg-8"><div class="dashboard-panel"><div class="panel-header"><h4>Détails</h4><span>{{ order.get_status_display }}</span></div><div class="table-responsive"><table class="table dashboard-table align-middle"><thead><tr><th>Produit</th><th>Prix</th><th>Quantité</th><th>Sous-total</th></tr></thead><tbody>{% for item in order.items.all %}<tr><td><strong>{{ item.product.name }}</strong></td><td>{{ item.price }} DH</td><td>{{ item.quantity }}</td><td><strong>{{ item.subtotal }} DH</strong></td></tr>{% endfor %}</tbody></table></div></div></div>
+            <div class="col-lg-4"><div class="dashboard-panel"><h4 class="fw-bold mb-3">Résumé</h4><p><strong>Client :</strong> {{ order.customer_name|default:'Client comptoir' }}</p><p><strong>Utilisateur :</strong> {{ order.user.username|default:'-' }}</p><p><strong>Statut :</strong> {{ order.get_status_display }}</p><hr><h2 class="fw-bold text-warning">{{ order.total_amount }} DH</h2></div></div>
+        </div>
+    </div>
+</section>
+{% endblock %}

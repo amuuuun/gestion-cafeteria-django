@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - Gestion Cafétéria{% endblock %}
+{% block content %}
+<section class="dashboard-layout">
+    {% include 'partials/sidebar.html' with active_page='dashboard' %}
+    <div class="dashboard-content">
+        <div class="dashboard-header">
+            <div><h1>Dashboard Admin</h1><p>Bienvenue {{ user.username }}, voici un aperçu de la cafétéria.</p></div>
+            <a href="{% url 'order_create' %}" class="btn btn-warning fw-semibold"><i class="bi bi-plus-circle me-2"></i>Nouvelle commande</a>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-xl-3"><div class="dashboard-stat-card"><div class="stat-icon revenue"><i class="bi bi-cash-stack"></i></div><div><p>Chiffre d'affaires</p><h3>{{ stats.total_revenue }} DH</h3></div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="dashboard-stat-card"><div class="stat-icon orders"><i class="bi bi-bag-check"></i></div><div><p>Commandes</p><h3>{{ stats.total_orders }}</h3></div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="dashboard-stat-card"><div class="stat-icon products"><i class="bi bi-box-seam"></i></div><div><p>Produits</p><h3>{{ stats.total_products }}</h3></div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="dashboard-stat-card"><div class="stat-icon danger"><i class="bi bi-exclamation-triangle"></i></div><div><p>Stock faible</p><h3>{{ stats.low_stock }}</h3></div></div></div>
+        </div>
+
+        <div class="row g-4 mt-2">
+            <div class="col-lg-7">
+                <div class="dashboard-panel">
+                    <div class="panel-header"><h4>Produits les plus vendus</h4><span>Global</span></div>
+                    <div class="table-responsive">
+                        <table class="table dashboard-table align-middle">
+                            <thead><tr><th>Produit</th><th>Ventes</th><th>Performance</th></tr></thead>
+                            <tbody>
+                            {% for product in popular_products %}
+                                <tr><td><strong>{{ product.name }}</strong></td><td>{{ product.total_sold }}</td><td><div class="progress custom-progress"><div class="progress-bar" style="width: {% if product.total_sold > 100 %}100{% else %}{{ product.total_sold }}{% endif %}%;"></div></div></td></tr>
+                            {% empty %}
+                                <tr><td colspan="3" class="text-center text-muted py-4">Aucune vente pour le moment.</td></tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="dashboard-panel mb-4">
+                    <div class="panel-header"><h4>Stock faible</h4><span>Attention</span></div>
+                    {% for product in low_stock_products %}
+                        <div class="stock-alert"><div><strong>{{ product.name }}</strong><p>{{ product.category.name }} — quantité restante : {{ product.stock }}</p></div><i class="bi bi-exclamation-circle"></i></div>
+                    {% empty %}
+                        <p class="text-muted mb-0">Aucun produit en stock faible.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

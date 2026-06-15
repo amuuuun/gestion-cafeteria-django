@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Supprimer commande - Gestion Cafétéria{% endblock %}
+{% block content %}
+<section class="dashboard-layout">
+    {% include 'partials/sidebar.html' with active_page='orders' %}
+    <div class="dashboard-content"><div class="dashboard-header"><div><h1>Supprimer la commande</h1><p>Le stock sera restauré automatiquement.</p></div></div><div class="dashboard-panel delete-panel"><div class="delete-icon"><i class="bi bi-exclamation-triangle-fill"></i></div><h3>Confirmer la suppression</h3><p>Tu veux vraiment supprimer la commande <strong>#{{ order.id }}</strong> ?</p><form method="POST" class="d-flex gap-2 justify-content-center mt-4">{% csrf_token %}<button type="submit" class="btn btn-danger fw-semibold">Oui, supprimer</button><a href="{% url 'order_list' %}" class="btn btn-light">Annuler</a></form></div></div>
+</section>
+{% endblock %}
